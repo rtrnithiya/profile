@@ -124,6 +124,10 @@
     .addon-month-content img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:8px;margin-top:8px}
     .addon-month-content p{margin:8px 0 0;color:var(--muted);font-size:13px}
     .addon-month-content .addon-date{font-size:12px;color:var(--muted);margin-top:8px}
+    .course-certificate-list{display:grid;gap:9px;margin-top:12px}
+    .video-link-list{margin-top:12px}
+    .video-link-list a{display:inline-block;padding:10px 14px;border:1px solid var(--red);border-radius:7px;color:var(--red);font-weight:700;background:#fff}
+
   </style>
 </head>
 <body>
@@ -205,7 +209,7 @@
       <p style="font-size:13px;color:var(--muted);margin:-4px 0 14px">A space to document work beyond the mandatory tasks and performance boosters — additional sessions, district contributions, initiatives and special assignments.</p>
       <div id="addonsList" class="task-list"></div>
     </div>
-    <div class="dtd-actions"><a class="btn" href="#contact">Share a task update</a></div>
+
   </div>
 </div></section>
 
@@ -240,15 +244,15 @@
 /* DTD tracker: verified completed activities are pre-filled below.
    Add further activities only after confirming their completion and evidence. */
 const MANDATORY_TASKS = [
- {n:1,title:"Serve as the Master of Ceremonies / Event Anchor for TWO Rotaract or Rotary events",required:2,completed:0,detail:""},
+ {n:1,title:"Serve as the Master of Ceremonies / Event Anchor for TWO Rotaract or Rotary events",required:2,completed:1,detail:"Completed one event: VIBRANCE — Rotaract Club of HICAS.",activities:[{title:"VIBRANCE — Rotaract Club of HICAS",date:"Date to be added",poster:"assets/evidence/vibrance-event-poster.jpeg",photos:["assets/evidence/vibrance-action-01.jpeg"],acknowledgement:"assets/evidence/vibrance-acknowledgement.jpeg",feedback:"assets/evidence/vibrance-participant-feedback.pdf"}]},
  {n:2,title:"Conduct ONE Individual Development Program for a Government School, Government-Aided School, or an Interact Club",required:1,completed:1,detail:"Completed: Unplug to Unwind — A Session on Digital Detoxing | 6 November 2026 | Sri Ramakrishna Matriculation Higher Secondary School, Peelamedu.",activities:[{title:"Unplug to Unwind — Digital Detoxing",date:"6 November 2026",poster:"assets/evidence/task-02-unplug-to-unwind-poster.jpg",photos:["assets/evidence/unplug-to-unwind-action-01.jpeg","assets/evidence/unplug-to-unwind-action-02.jpeg","assets/evidence/unplug-to-unwind-action-03.jpeg"],acknowledgement:"assets/evidence/unplug-to-unwind-acknowledgement.jpeg",feedback:""}]},
  {n:3,title:"Collaborate with at least ONE other District Trainer Designate to conduct a session promoting ONE District Priority Project – O.N.E.",required:1,completed:0,detail:""},
- {n:4,title:"Conduct TWO Individual Development Programs for Rotaract Clubs – one University-Based and one Community-Based",required:2,completed:0,detail:""},
+ {n:4,title:"Conduct TWO Individual Development Programs for Rotaract Clubs – one University-Based and one Community-Based",required:2,completed:1,detail:"Completed one session: Before Later — Rotaract Club of Sri Krishna Arts & Science College.",activities:[{title:"Before Later — Rotaract Club of Sri Krishna Arts & Science College",date:"Date to be added",poster:"assets/evidence/before-later-session-poster.jpeg",photos:["assets/evidence/before-later-action-01.jpeg"],acknowledgement:"assets/evidence/before-later-acknowledgement.jpeg",feedback:"assets/evidence/before-later-participant-feedback.pdf"}]},
  {n:5,title:"Induct at least TWO new members into a Community-Based Rotaract Club within Rotary International District 3206",required:2,completed:0,detail:""},
- {n:6,title:"Complete a minimum of EIGHT courses on the Rotary Learning Centre and maintain documented proof of completion for all certifications",required:8,completed:0,detail:""},
+ {n:6,title:"Complete a minimum of EIGHT courses on the Rotary Learning Centre and maintain documented proof of completion for all certifications",required:8,completed:3,detail:"Three courses completed. Select a course below to view its certificate.",courses:[{title:"Club Secretary Essentials",certificate:"assets/evidence/certificate-club-secretary-essentials.jpeg"},{title:"Club President Essentials 1",certificate:"assets/evidence/certificate-club-president-essentials-1.jpeg"},{title:"Club Treasurer Essentials",certificate:"assets/evidence/certificate-club-treasurer-essentials.jpeg"}]},
  {n:7,title:"Prepare a presentation on General Rotaract Orientation and deliver the session to the District Trainers during the Relay Meeting",required:1,completed:0,detail:""},
  {n:8,title:"Design and conduct ONE session on a domain-specific topic for the District Trainers during the Relay Meeting",required:1,completed:0,detail:""},
- {n:9,title:"Create and publish 60 to 90-second short-form videos on Club social media after review with the District Trainers Wing",required:null,completed:0,detail:""},
+ {n:9,title:"Create and publish 60 to 90-second short-form videos on Club social media after review with the District Trainers Wing",required:null,completed:1,detail:"One short-form video completed and published.",videoLinks:[{label:"View published Instagram Reel",url:"https://www.instagram.com/reel/Dg2TvDpMXGs/?avpt=MWR1bzBtNnJydG95YQ=="}]},
  {n:10,title:"Plan and conduct ONE virtual Individual Development Program for Rotaract Clubs belonging to other Rotary International Districts",required:1,completed:1,detail:"Completed: The Excellence Code — Plan with Precision. Perform with Excellence. | 21 November 2026, 7:00 PM | Google Meet | Rotary International District 3203 | Role: Guest Speaker.",activities:[{title:"The Excellence Code — Plan with Precision. Perform with Excellence.",date:"21 November 2026",poster:"assets/evidence/task-10-the-excellence-code-poster.jpeg",photos:["assets/evidence/the-excellence-code-action-01.jpeg","assets/evidence/the-excellence-code-action-02.jpeg","assets/evidence/the-excellence-code-action-03.jpeg"],acknowledgement:"assets/evidence/task-10-the-excellence-code-acknowledgement.jpeg",feedback:""}]},
  {n:11,title:"Conduct ONE session on any relevant topic for a non-Rotaract and non-Rotary community audience",required:1,completed:0,detail:""}
 ];
@@ -261,6 +265,12 @@ const ADD_ONS = [
         date: "Add meeting date",
         image: "mentor-mentee-meeting-october-2026.jpeg",
         description: "October mentor and mentee meeting."
+      },
+      {
+        month: "November 2026",
+        date: "Add meeting date",
+        image: "mentor-mentee-meeting-november-2026.jpeg",
+        description: "November mentor and mentee meeting."
       }
       // Add future months here using the same format.
       // Example: { month: "November 2026", date: "Meeting date", image: "mentor-mentee-meeting-november-2026.jpeg", description: "November mentor and mentee meeting." }
@@ -268,7 +278,7 @@ const ADD_ONS = [
   }
 ];
 const BOOSTERS = [
- {n:1,title:"Actively participate in District Initiatives",required:null,completed:2,detail:"Actively participating in District Initiatives.",initiatives:[{file:"district-initiative-01.jpeg",caption:"Rotamind – October Edition"},{file:"district-initiative-02.jpeg",caption:"Rotabuzz – October Edition"}]},
+ {n:1,title:"Actively participate in District Initiatives",required:null,completed:4,detail:"Actively participating in District Initiatives.",initiatives:[{file:"district-initiative-01.jpeg",caption:"Rotamind – October Edition"},{file:"district-initiative-02.jpeg",caption:"Rotabuzz – October Edition"},{file:"rotamind-november-2026.jpeg",caption:"Rotamind – November Edition"},{file:"rotabuzz-november-2026.jpeg",caption:"Rotabuzz – November Edition"}]},
  {n:2,title:"Attend at least ONE Rotary Youth Leadership Awards (RYLA) program",required:1,completed:1,detail:"Completed: EPIC RYLA | 13–15 November 2026 | NOBLE (Nehru Outbound for Leadership Excellence)",photoGallery:true,experience:{heading:"EPIC RYLA – My Experience",date:"November 13–15 · Rotaract District 3206",paragraphs:["Some experiences teach you lessons, some introduce you to wonderful people, and some leave you with memories that stay long after the event ends. EPIC RYLA was a beautiful combination of all three!","I had the opportunity to be a delegate at EPIC RYLA, hosted by Rotaract Club of NIET under Rotaract District 3206.","The three days were filled with learning, challenges, teamwork, and plenty of fun!"],sessions:["The Art of Leadership","The Art of Mindfulness","The Art of Achieving"],beyond:"Rifle shooting, outbound training, team challenges and activities that pushed me beyond my comfort zone.",recognition:"I was also recognised as the Best Dressed Female Participant, making the experience even more memorable.",closing:"I returned with new learnings, wonderful friendships, countless memories, and of course, a whole lot of body pain! 😄",signoff:"The name said EPIC, and the experience lived up to every bit of it!"}},
  {n:3,title:"Attend at least TWO training sessions conducted by the Co-District Trainers Designate (Co-DTDs) in their entirety and provide constructive feedback on both sessions",required:2,completed:0,detail:""},
  {n:4,title:"Participate in IDYE or Multi-District Events, such as Rotasia, by representing Rotary International District 3206",required:1,completed:0,detail:""}
@@ -326,6 +336,8 @@ function renderTaskGroup(tasks,targetId){
     <div class="task-body">
       ${t.detail ? `<p class="task-completed-detail">${t.detail}</p>` : ""}
       ${t.initiatives ? `<div class="initiative-memory-grid">${t.initiatives.map(item=>`<figure class="initiative-memory"><img src="assets/evidence/${item.file}" alt="${item.caption}" loading="lazy"><figcaption>${item.caption}</figcaption></figure>`).join("")}</div>` : ""}
+      ${t.courses ? `<div class="course-certificate-list">${t.courses.map(course=>`<div class="evidence-activity course-certificate"><button class="evidence-title" type="button" aria-expanded="false"><span>▸</span> ${course.title}</button><div class="evidence-content"><div class="evidence-grid">${evidenceCard("Course Certificate",course.certificate,true)}</div></div></div>`).join("")}</div>` : ""}
+      ${t.videoLinks ? `<div class="video-link-list">${t.videoLinks.map(item=>`<p><a href="${item.url}" target="_blank" rel="noopener">${item.label} ↗</a></p>`).join("")}</div>` : ""}
       ${t.experience ? `<div class="ryla-experience"><h3>${t.experience.heading}</h3><p class="ryla-date">${t.experience.date}</p>${t.experience.paragraphs.map(p=>`<p>${p}</p>`).join("")}<strong>Key Learning Sessions</strong><ul>${t.experience.sessions.map(s=>`<li>${s}</li>`).join("")}</ul><strong>Beyond the Sessions</strong><p>${t.experience.beyond}</p><strong>A Special Recognition</strong><p>${t.experience.recognition}</p><p>${t.experience.closing}</p><p><em>${t.experience.signoff}</em></p></div>` : ""}
       ${t.photoGallery ? `<div class="ryla-gallery-wrap"><h4>EPIC – RYLA Memories</h4><div id="rylaPhotoGrid" class="ryla-photo-grid"></div></div>` : ""}
       ${activityMarkup}
